@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos y salidas del cuaderno
+datos/
+.ipynb_checkpoints/
+
+# Gradio y sistema
+.gradio/
+flagged/
+.DS_Store
