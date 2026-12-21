@@ -1,7 +1,7 @@
 [project]
 name = "clasificador-residuos"
 version = "1.0.0"
-description = "Clasificador de residuos: del cuaderno a producción (sesión 9 de Aprendizaje Profundo)."
+description = "Clasificador de residuos: del cuaderno a producción."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
@@ -22,3 +22,26 @@ dependencies = [
     "torchvision==0.29.1",
     "uvicorn==0.58.0",
 ]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.format]
+# El cuaderno se genera a partir de las fuentes del curso: no se reformatea.
+exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+# Avisar también de las líneas de más de 79 caracteres (PEP 8)
+extend-select = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["modelo"]
+
+[tool.ruff.lint.flake8-bugbear]
+# `foto: UploadFile = File(...)` es la forma habitual de FastAPI.
+extend-immutable-calls = ["fastapi.File"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las celdas TODO del cuaderno dejan imports y variables para que el
+# estudiante las use, y el cuaderno conserva el formato de las fuentes.
+"cuaderno/*.ipynb" = ["F401", "F841", "E501", "I001"]

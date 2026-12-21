@@ -5,7 +5,10 @@ Para ejecutarla en tu computadora::
     python app.py
 """
 
-import spaces  # debe importarse antes que torch (lo pide ZeroGPU de Hugging Face)
+# ZeroGPU de Hugging Face pide importar spaces antes que torch
+import spaces
+
+# isort: split
 
 import gradio as gr
 import torch
@@ -13,10 +16,13 @@ import torch
 from modelo import ClasificadorResiduos
 
 # En tu computadora usa la CPU; en un Space con ZeroGPU, la GPU
-clasificador = ClasificadorResiduos(dispositivo="cuda" if torch.cuda.is_available() else "cpu")
+clasificador = ClasificadorResiduos(
+    dispositivo="cuda" if torch.cuda.is_available() else "cpu"
+)
 
 
-@spaces.GPU(duration=10)  # pide la GPU solo mientras clasifica; en tu computadora no hace nada
+# Pide la GPU solo mientras clasifica; en tu computadora no hace nada
+@spaces.GPU(duration=10)
 def clasificar(foto):
     """Clasifica la foto y prepara lo que se muestra en pantalla.
 
@@ -36,28 +42,45 @@ def clasificar(foto):
     if resultado["seguro"]:
         mensaje = f"## Parece **{resultado['clase']}**"
     else:
-        mensaje = (f"## No estoy seguro\nPodría ser **{resultado['clase']}**. Intenta con otro "
-                   "ángulo, más luz o un fondo liso.")
+        mensaje = (
+            "## No estoy seguro\n"
+            f"Podría ser **{resultado['clase']}**. Intenta con otro ángulo, "
+            "más luz o un fondo liso."
+        )
     return mensaje, resultado["probabilidades"]
 
 
 with gr.Blocks(title="Clasificador de residuos") as demo:
-    gr.Markdown("# ¿De qué material es?\n"
-                "Toma una foto de **un solo objeto**. El modelo distingue entre cartón, vidrio, "
-                "metal, papel, plástico y basura general.")
+    gr.Markdown(
+        "# ¿De qué material es?\n"
+        "Toma una foto de **un solo objeto**. El modelo distingue entre "
+        "cartón, vidrio, metal, papel, plástico y basura general."
+    )
     with gr.Row():
         with gr.Column():
-            entrada = gr.Image(type="pil", sources=["upload", "webcam", "clipboard"],
-                               label="Tu foto")
+            entrada = gr.Image(
+                type="pil",
+                sources=["upload", "webcam", "clipboard"],
+                label="Tu foto",
+            )
             boton = gr.Button("Clasificar", variant="primary")
         with gr.Column():
             mensaje = gr.Markdown()
             barras = gr.Label(num_top_classes=3, label="Probabilidades")
-    gr.Examples([["ejemplos/vidrio.jpg"], ["ejemplos/metal.jpg"], ["ejemplos/carton.jpg"]],
-                inputs=entrada)
-    gr.Markdown("*Proyecto educativo. El modelo puede equivocarse, y siempre elige una de las "
-                "seis clases aunque la foto sea de otra cosa. Las reglas de reciclaje cambian "
-                "según la ciudad: consulta las de tu localidad.*")
+    gr.Examples(
+        [
+            ["ejemplos/vidrio.jpg"],
+            ["ejemplos/metal.jpg"],
+            ["ejemplos/carton.jpg"],
+        ],
+        inputs=entrada,
+    )
+    gr.Markdown(
+        "*Proyecto educativo. El modelo puede equivocarse, y siempre elige "
+        "una de las seis clases aunque la foto sea de otra cosa. Las reglas "
+        "de reciclaje cambian según la ciudad: consulta las de tu "
+        "localidad.*"
+    )
     boton.click(clasificar, inputs=entrada, outputs=[mensaje, barras])
 
 if __name__ == "__main__":

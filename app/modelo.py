@@ -1,13 +1,13 @@
 """Carga el clasificador de residuos y predice la clase de una foto.
 
-Este archivo no sabe nada de la API ni de la app: solo del modelo. Por eso se usa, sin
-cambios, en ``api/`` y en ``app/``.
+Este archivo no sabe nada de la API ni de la app: solo del modelo. Por eso
+se usa, sin cambios, en ``api/`` y en ``app/``.
 """
 
 from pathlib import Path
 
 import torch
-from PIL import Image, ImageOps
+from PIL import ImageOps
 from torch import nn
 from torchvision import models, transforms
 
@@ -26,7 +26,8 @@ class ClasificadorResiduos:
     """
 
     def __init__(self, archivo=ARCHIVO, dispositivo="cpu"):
-        # weights_only=True carga solo datos: un .pt desconocido puede contener código
+        # weights_only=True carga solo datos: un .pt desconocido puede
+        # contener código
         paquete = torch.load(archivo, map_location="cpu", weights_only=True)
         self.clases = paquete["clases"]
         self.umbral = paquete["umbral"]
@@ -39,14 +40,17 @@ class ClasificadorResiduos:
         self.red.to(dispositivo).eval()
         self.dispositivo = dispositivo
 
-        # El mismo preprocesamiento que en la evaluación: los valores vienen en el archivo
+        # El mismo preprocesamiento que en la evaluación: los valores vienen
+        # en el archivo
         prep = paquete["preprocesamiento"]
-        self.transformacion = transforms.Compose([
-            transforms.Resize(prep["lado_corto"]),
-            transforms.CenterCrop(prep["recorte"]),
-            transforms.ToTensor(),
-            transforms.Normalize(prep["media"], prep["desviacion"]),
-        ])
+        self.transformacion = transforms.Compose(
+            [
+                transforms.Resize(prep["lado_corto"]),
+                transforms.CenterCrop(prep["recorte"]),
+                transforms.ToTensor(),
+                transforms.Normalize(prep["media"], prep["desviacion"]),
+            ]
+        )
 
     def predecir(self, imagen):
         """Clasifica la foto de un residuo.
@@ -59,10 +63,11 @@ class ClasificadorResiduos:
         Returns
         -------
         dict
-            ``clase`` (la más probable), ``confianza``, ``seguro`` (si la confianza alcanza
-            el umbral) y ``probabilidades`` de cada clase.
+            ``clase`` (la más probable), ``confianza``, ``seguro`` (si la
+            confianza alcanza el umbral) y ``probabilidades`` de cada clase.
         """
-        imagen = ImageOps.exif_transpose(imagen).convert("RGB")  # endereza fotos de celular
+        # Endereza las fotos de celular (vienen giradas con una nota EXIF)
+        imagen = ImageOps.exif_transpose(imagen).convert("RGB")
         X = self.transformacion(imagen).unsqueeze(0).to(self.dispositivo)
         with torch.inference_mode():
             probabilidades = self.red(X)[0].softmax(dim=0).cpu()
@@ -71,6 +76,8 @@ class ClasificadorResiduos:
             "clase": self.clases[int(probabilidades.argmax())],
             "confianza": round(confianza, 4),
             "seguro": confianza >= self.umbral,
-            "probabilidades": {clase: round(p, 4)
-                               for clase, p in zip(self.clases, probabilidades.tolist())},
+            "probabilidades": {
+                clase: round(p, 4)
+                for clase, p in zip(self.clases, probabilidades.tolist())
+            },
         }
