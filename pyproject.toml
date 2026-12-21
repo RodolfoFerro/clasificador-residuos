@@ -1,0 +1,24 @@
+[project]
+name = "clasificador-residuos"
+version = "1.0.0"
+description = "Clasificador de residuos: del cuaderno a producción (sesión 9 de Aprendizaje Profundo)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.1",
+    "gradio==6.33.1",
+    "huggingface-hub==2.8.0",
+    "ipykernel==7.4.0",
+    "jupyterlab==4.7.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "python-multipart==0.0.34",
+    "requests==2.34.2",
+    "scikit-learn==1.10.0",
+    "spaces==0.53.0",
+    "torch==2.15.0",
+    "torchvision==0.29.1",
+    "uvicorn==0.58.0",
+]

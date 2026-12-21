@@ -1,4 +1,4 @@
-# Python
+# Python y entornos (uv sync o python -m venv crean .venv/)
 __pycache__/
 *.pyc
 .venv/
@@ -7,8 +7,19 @@ venv/
 # Datos y salidas del cuaderno
 datos/
 .ipynb_checkpoints/
+.virtual_documents/
+# El modelo que exporta el cuaderno al ejecutarlo en local (45 MB). Si quieres usarlo,
+# cópialo a app/modelo/ y api/modelo/, que sí se versionan.
+cuaderno/*.pt
 
-# Gradio y sistema
+# Tokens y contraseñas (por ejemplo, el de Hugging Face): nunca se suben
+.env
+
+# Gradio
 .gradio/
 flagged/
+
+# Editor y sistema
+.vscode/
 .DS_Store
+Thumbs.db

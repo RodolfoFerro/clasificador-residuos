@@ -13,8 +13,37 @@ general.
 
 ## Ejecutarla en tu computadora
 
-Necesitas Python 3.11, 3.12 o 3.13. Abre esta carpeta en VS Code y una terminal
-(**Terminal → Nueva terminal**):
+Abre esta carpeta en VS Code y una terminal (**Terminal → New Terminal**).
+
+### Con el entorno general del repositorio
+
+Si ya preparaste el entorno como indica el README principal:
+
+```bash
+uvicorn app:app --reload              # con el entorno activado
+uv run uvicorn app:app --reload       # o con uv, sin activarlo
+```
+
+### Con uv, solo esta carpeta
+
+[uv](https://docs.astral.sh/uv/) instala Python y las bibliotecas de `requirements.txt` por
+ti, sin crear entornos a mano. La primera vez tarda unos minutos porque descarga PyTorch.
+
+```bash
+uv run --no-project --python 3.12 --with-requirements requirements.txt uvicorn app:app --reload
+```
+
+Cuando aparezca `Application startup complete`, abre <http://127.0.0.1:8000/docs> o, en
+**otra** terminal:
+
+```bash
+uv run probar_api.py                  # las fotos de fotos_prueba/
+uv run probar_api.py mi_foto.jpg      # una foto tuya
+```
+
+### Con pip
+
+Necesitas Python 3.11, 3.12 o 3.13 (esta carpeta tiene sus propias versiones):
 
 ```bash
 # 1. Crear y activar un entorno virtual
@@ -45,5 +74,5 @@ Fíjate en `no_es_un_residuo.jpg`: es un perro, y el modelo responde "plástico"
 ```bash
 docker build -t api-residuos .
 docker run --rm -p 8080:8080 api-residuos
-python probar_api.py --url http://127.0.0.1:8080
+uv run probar_api.py --url http://127.0.0.1:8080   # o: python probar_api.py --url ...
 ```

@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["requests==2.34.2"]
+# ///
 """Envía fotos a la API y muestra las respuestas.
 
 Uso::
@@ -5,6 +9,9 @@ Uso::
     python probar_api.py                                  # todas las de fotos_prueba/
     python probar_api.py mi_foto.jpg                      # una foto tuya
     python probar_api.py mi_foto.jpg --url https://...    # la API publicada
+
+Con uv no hace falta instalar nada: ``uv run probar_api.py`` lee las dependencias del
+bloque ``# /// script`` de arriba.
 """
 
 import argparse
