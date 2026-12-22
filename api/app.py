@@ -10,6 +10,7 @@ Después abre http://127.0.0.1:8000/docs para probarla desde el navegador.
 import io
 import json
 import time
+from datetime import UTC, datetime
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
@@ -78,6 +79,7 @@ def predecir(
         json.dumps(
             {
                 "evento": "prediccion",
+                "fecha": datetime.now(UTC).isoformat(timespec="seconds"),
                 "clase": resultado["clase"],
                 "confianza": resultado["confianza"],
                 "seguro": resultado["seguro"],

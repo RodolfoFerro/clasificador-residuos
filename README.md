@@ -16,12 +16,14 @@ plástico o basura general**.
 | [`cuaderno/`](cuaderno/) | Entrenamiento en Colab: *fine-tuning* de una ResNet-18 y exportación del modelo | 1 |
 | [`app/`](app/) | App web con Gradio, lista para Hugging Face Spaces | 1 |
 | [`api/`](api/) | API con FastAPI, script de prueba y `Dockerfile` para Google Cloud Run | 2 y 3 |
-| [`guias/`](guias/) | Tres guías en PDF, paso a paso y con capturas | — |
+| [`monitoreo/`](monitoreo/) | Simulación de 12 semanas en producción y análisis de los registros | 4 |
+| [`guias/`](guias/) | Cuatro guías en PDF, paso a paso y con capturas | — |
 | [`pyproject.toml`](pyproject.toml), `uv.lock` y [`requirements.txt`](requirements.txt) | Bibliotecas para trabajar con todo en tu computadora (uv o pip) | — |
 
 1. [Del cuaderno a una app](guias/1_del_cuaderno_a_una_app.pdf) (Gradio y Hugging Face Spaces)
 2. [Crear una API con FastAPI](guias/2_crear_una_api.pdf)
 3. [Desplegar la API en Cloud Run](guias/3_desplegar_en_cloud_run.pdf)
+4. [Monitorear y reajustar el modelo](guias/4_monitorear_y_reajustar.pdf)
 
 ## Preparar el entorno (una sola vez)
 
@@ -171,6 +173,19 @@ cd api
 gcloud run deploy api-residuos --source . \
     --memory 1Gi --cpu 1 --max-instances 2 --allow-unauthenticated
 python probar_api.py --url https://...   # la dirección que muestra gcloud
+```
+
+### Monitorear el modelo (simulación de 12 semanas)
+
+Los pasos y cómo leer los resultados están en la
+[guía 4](guias/4_monitorear_y_reajustar.pdf). La simulación tarda un minuto y
+la primera vez descarga TrashNet (43 MB).
+
+```bash
+cd monitoreo
+python simular_produccion.py        # o: uv run python simular_produccion.py
+python analizar_registros.py registros_simulados.jsonl
+                                    # o: uv run python analizar_registros.py ...
 ```
 
 ### Usar tu propio modelo

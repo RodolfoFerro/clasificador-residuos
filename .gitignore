@@ -23,3 +23,7 @@ flagged/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Salidas de los scripts de monitoreo (se generan al ejecutarlos)
+*.jsonl
+monitoreo/monitoreo.png
